@@ -1,0 +1,174 @@
+{
+  "info": {
+    "_postman_id": "biblioexpress-simple-01",
+    "name": "BiblioExpress API - Examen Final Practico 01",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. GET Materiales Disponibles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8080/api/materiales/disponibles",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "materiales",
+            "disponibles"
+          ]
+        }
+      }
+    },
+    {
+      "name": "2. POST Prestar Libro (Socio Premium ID 3)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoMaterial\": \"LIB-001\",\n  \"socioId\": 3\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/prestamos/prestar",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "prestamos",
+            "prestar"
+          ]
+        }
+      }
+    },
+    {
+      "name": "3. POST Devolver Libro (Premium + FIN_DE_SEMANA)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoMaterial\": \"LIB-001\",\n  \"socioId\": 3,\n  \"diasAtraso\": 3,\n  \"tipoMulta\": \"FIN_DE_SEMANA\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/prestamos/devolver",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "prestamos",
+            "devolver"
+          ]
+        }
+      }
+    },
+    {
+      "name": "4. POST Prestar Revista (Socio Regular ID 1)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoMaterial\": \"REV-001\",\n  \"socioId\": 1\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/prestamos/prestar",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "prestamos",
+            "prestar"
+          ]
+        }
+      }
+    },
+    {
+      "name": "5. POST Devolver Revista (Regular + CAMPANIA)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigoMaterial\": \"REV-001\",\n  \"socioId\": 1,\n  \"diasAtraso\": 4,\n  \"tipoMulta\": \"CAMPANIA\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/prestamos/devolver",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "prestamos",
+            "devolver"
+          ]
+        }
+      }
+    },
+    {
+      "name": "6. POST Depurar DNIs Duplicados",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dnis\": [\n    \"40123456\",\n    \"38999111\",\n    \"40123456\",\n    \"42555888\",\n    \"38999111\"\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/socios/depurar-duplicados",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "socios",
+            "depurar-duplicados"
+          ]
+        }
+      }
+    }
+  ]
+}
